@@ -48,6 +48,9 @@ object DefeatedHandler : DropHandler<DefeatedDropper.Context, DefeatedDropper, S
     override val selectedDropTargetTypes: List<ResourceLocation>
         get() = DropLootTables.config.defeatedDropTargets.map { it.asIdentifierDefaultingNamespace(MOD_ID) }
 
+    override val prohibitedItems: List<ResourceLocation>
+        get() = DropLootTables.config.defeatedProhibitedItems.map(ResourceLocation::parse)
+
     fun registerDropTargetType(id: ResourceLocation, getter: (evt: SingleDefeatEvent) -> DropTarget?) {
         dropTargetTypes[id] = getter
     }

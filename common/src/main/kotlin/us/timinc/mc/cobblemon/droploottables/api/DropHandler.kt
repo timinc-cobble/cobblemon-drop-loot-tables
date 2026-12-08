@@ -1,6 +1,7 @@
 package us.timinc.mc.cobblemon.droploottables.api
 
 import com.cobblemon.mod.common.pokemon.FormData
+import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.ResourceLocation
@@ -31,7 +32,8 @@ interface DropHandler<C : DropContext, D : Dropper<C>, E> {
                     ctx.toLootParams(),
                     getLevel(evt) as ServerLevel
                 )
-            }
+            }.toMutableList()
+            toDrop.removeIf { BuiltInRegistries.ITEM.getKey(it.item) in prohibitedItems }
 
             dropper.dropTarget?.let { overridingDropTargetId ->
                 val dropTargetFunc = dropTargetTypes[overridingDropTargetId] ?: return@flatMap emptyList()
@@ -46,6 +48,7 @@ interface DropHandler<C : DropContext, D : Dropper<C>, E> {
         drops.addAll(processOtherDrops(evt))
         if (DropLootTables.config.legacyMode)
             drops.addAll(processLegacyDrops(evt))
+        drops.removeIf { BuiltInRegistries.ITEM.getKey(it.item) in prohibitedItems }
         drops.shuffle()
 
         for (drop in drops) {
@@ -61,6 +64,7 @@ interface DropHandler<C : DropContext, D : Dropper<C>, E> {
 
     val dropTargetTypes: MutableMap<ResourceLocation, (evt: E) -> DropTarget?>
     val selectedDropTargetTypes: List<ResourceLocation>
+    val prohibitedItems: List<ResourceLocation>
 
     fun getDropTarget(evt: E): List<DropTarget>? =
         selectedDropTargetTypes.mapNotNull { id -> dropTargetTypes[id]?.invoke(evt) }

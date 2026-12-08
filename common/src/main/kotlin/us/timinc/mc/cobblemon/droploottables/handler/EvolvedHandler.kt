@@ -62,6 +62,9 @@ object EvolvedHandler : DropHandler<EvolvedDropper.Context, EvolvedDropper, Evol
     override val selectedDropTargetTypes: List<ResourceLocation>
         get() = DropLootTables.config.evolutionDropTargets.map { it.asIdentifierDefaultingNamespace(MOD_ID) }
 
+    override val prohibitedItems: List<ResourceLocation>
+        get() = DropLootTables.config.evolutionProhibitedItems.map(ResourceLocation::parse)
+
     override fun isRelevantEvent(evt: EvolutionCompleteEvent): Boolean =
         super.isRelevantEvent(evt)
                 && evt.pokemon.getOwnerPlayer() != null

@@ -47,6 +47,9 @@ object TickedHandler : DropHandler<TickedDropper.Context, TickedDropper, Pokemon
     override val selectedDropTargetTypes: List<ResourceLocation>
         get() = config.tickedDropTargets.map { it.asIdentifierDefaultingNamespace(MOD_ID) }
 
+    override val prohibitedItems: List<ResourceLocation>
+        get() = config.tickedProhibitedItems.map(ResourceLocation::parse)
+
     fun registerDropTargetType(id: ResourceLocation, getter: (evt: PokemonEntityTickedEvent) -> DropTarget?) {
         dropTargetTypes[id] = getter
     }
