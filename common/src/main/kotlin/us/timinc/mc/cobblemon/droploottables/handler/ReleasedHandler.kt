@@ -40,6 +40,9 @@ object ReleasedHandler : DropHandler<ReleasedDropper.Context, ReleasedDropper, R
     override val selectedDropTargetTypes: List<ResourceLocation>
         get() = DropLootTables.config.releasedDropTargets.map { it.asIdentifierDefaultingNamespace(MOD_ID) }
 
+    override val prohibitedItems: List<ResourceLocation>
+        get() = DropLootTables.config.releasedProhibitedItems.map(ResourceLocation::parse)
+
     override fun processLegacyDrops(evt: ReleasePokemonEvent.Post) =
         getLegacyDrops(evt.pokemon.form, "release", getContext(evt).toLootParams(), getLevel(evt)!!)
 }

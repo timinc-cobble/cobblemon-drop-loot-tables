@@ -42,6 +42,9 @@ object VictoryHandler : DropHandler<VictoryDropper.Context, VictoryDropper, Sing
     override val selectedDropTargetTypes: List<ResourceLocation>
         get() = DropLootTables.config.victoryDropTargets.map { it.asIdentifierDefaultingNamespace(MOD_ID) }
 
+    override val prohibitedItems: List<ResourceLocation>
+        get() = DropLootTables.config.victoryProhibitedItems.map(ResourceLocation::parse)
+
     fun registerDropTargetType(id: ResourceLocation, getter: (evt: SingleVictoryEvent) -> DropTarget?) {
         dropTargetTypes[id] = getter
     }

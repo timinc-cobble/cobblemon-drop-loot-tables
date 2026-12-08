@@ -55,4 +55,7 @@ object LevelUpHandler : DropHandler<LevelUpDropper.Context, LevelUpDropper, Leve
 
     override val selectedDropTargetTypes: List<ResourceLocation>
         get() = DropLootTables.config.levelUpDropTargets.map { it.asIdentifierDefaultingNamespace(MOD_ID) }
+
+    override val prohibitedItems: List<ResourceLocation>
+        get() = DropLootTables.config.levelUpProhibitedItems.map(ResourceLocation::parse)
 }
