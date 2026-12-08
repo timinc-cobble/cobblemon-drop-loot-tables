@@ -48,4 +48,7 @@ object CapturedHandler : DropHandler<CapturedDropper.Context, CapturedDropper, P
 
     override fun processLegacyDrops(evt: PokemonCapturedEvent) =
         getLegacyDrops(evt.pokemon.form, "capture", getContext(evt).toLootParams(), getLevel(evt))
+
+    override val prohibitedItems: List<ResourceLocation>
+        get() = DropLootTables.config.capturedProhibitedItems.map(ResourceLocation::parse)
 }

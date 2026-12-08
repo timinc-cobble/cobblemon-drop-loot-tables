@@ -57,6 +57,9 @@ object KilledHandler : DropHandler<KilledDropper.Context, KilledDropper, Pokemon
     override val selectedDropTargetTypes: List<ResourceLocation>
         get() = DropLootTables.config.killedDropTargets.map { it.asIdentifierDefaultingNamespace(MOD_ID) }
 
+    override val prohibitedItems: List<ResourceLocation>
+        get() = DropLootTables.config.killedProhibitedItems.map(ResourceLocation::parse)
+
     override fun isRelevantEvent(evt: PokemonFaintedEvent): Boolean =
         super.isRelevantEvent(evt) && evt.pokemon.entity?.battle == null
 

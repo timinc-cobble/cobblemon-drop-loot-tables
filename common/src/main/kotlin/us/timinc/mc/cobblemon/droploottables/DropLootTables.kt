@@ -82,16 +82,27 @@ const val MOD_ID: String = "droploottables"
 object DropLootTables : AbstractMod<DropLootTables.DropLootTablesConfig>(MOD_ID, DropLootTablesConfig::class.java) {
     class DropLootTablesConfig : AbstractConfig() {
         val capturedDropTargets: List<String> = listOf("player_inventory")
+        val capturedProhibitedItems: List<String> = emptyList()
         val defeatedDropTargets: List<String> = listOf("pokemon_world_position")
+        val defeatedProhibitedItems: List<String> = emptyList()
         val evolutionDropTargets: List<String> = listOf("player_inventory")
+        val evolutionProhibitedItems: List<String> = emptyList()
         val hatchedDropTargets: List<String> = listOf("player_inventory")
+        val hatchedProhibitedItems: List<String> = emptyList()
         val killedDropTargets: List<String> = listOf("pokemon_world_position")
+        val killedProhibitedItems: List<String> = emptyList()
         val levelUpDropTargets: List<String> = listOf("player_inventory")
+        val levelUpProhibitedItems: List<String> = emptyList()
         val releasedDropTargets: List<String> = listOf("player_inventory")
+        val releasedProhibitedItems: List<String> = emptyList()
         val resurrectedDropTargets: List<String> = listOf("player_inventory", "pokemon_world_position")
+        val resurrectedProhibitedItems: List<String> = emptyList()
         val starterChosenDropTargets: List<String> = listOf("player_inventory")
+        val starterChosenProhibitedItems: List<String> = emptyList()
         val tickedDropTargets: List<String> = listOf("pokemon_world_position")
+        val tickedProhibitedItems: List<String> = emptyList()
         val victoryDropTargets: List<String> = listOf("pokemon_held_item")
+        val victoryProhibitedItems: List<String> = emptyList()
         val legacyMode: Boolean = true
         var granularDropPeriods: Map<String, String> = mapOf()
     }
